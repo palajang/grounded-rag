@@ -1,0 +1,5 @@
+mode              hit@1   hit@3   hit@5     MRR
+dense              0.95    0.95    1.00    0.96
+bm25               0.85    0.90    0.90    0.88
+hybrid             0.90    1.00    1.00    0.95
+hybrid+rerank      0.95    1.00    1.00    0.97

@@ -1,0 +1,58 @@
+mode              hit@1   hit@3   hit@5     MRR
+dense              0.95    0.95    1.00    0.96
+bm25               0.85    0.90    0.90    0.88
+hybrid             0.90    1.00    1.00    0.95
+hybrid+rerank      0.95    1.00    1.00    0.97
+
+ok   What is the nightly hotel limit in London?
+       The nightly hotel limit in London is $310. [1]
+MISS Can I fly business class?
+       I couldn't find a supported answer to that in the company documents.
+ok   How long do I have to claim back money I spent on a work trip?
+       You have 30 days from the end of your trip to submit a claim. [1]
+MISS Will the company pay for my wine at dinner?
+       I couldn't find a supported answer to that in the company documents.
+ok   How much holiday do I get each year?
+       Full-time employees receive 25 days of paid annual leave per calendar year, plus public holidays. [1]
+ok   When do carried over vacation days run out?
+       Carried over vacation days run out on 31 March. [1]
+ok   My wife and I are adopting a baby. How much time off is available?
+       All new parents, including adoptive parents, receive 18 weeks of fully paid leave. [1]
+ok   When do I need a doctor's note?
+       A doctor's note is required when an absence lasts more than 5 working days. [1]
+ok   How do I fix ERR-4012?
+       To fix ERR-4012, the device certificate must be renewed via the software portal by selecting 'Renew certificate' and then restarting the client. [1]
+ok   What does ERR-4021 mean?
+       ERR-4021 means the account is locked after 5 failed sign-in attempts. [1]
+ok   ERR-4102
+       ERR-4102 means the client version is out of date. Install the newest version from the software portal and connect again. [1]
+ok   The tunnel works but everything is sluggish. What should I change?
+       Switch from the Frankfurt gateway to the Dublin gateway. [1]
+MISS Someone took my computer from the train. What do I do?
+       I couldn't find a supported answer to that in the company documents.
+ok   How long must a password be?
+       A password must be at least 14 characters long. [1]
+MISS Where can payroll files be stored?
+       I couldn't find a supported answer to that in the company documents.
+MISS May I paste customer data into a chatbot?
+       I couldn't find a supported answer to that in the company documents.
+ok   Is there money for a desk at home?
+       Yes, there is money for a desk at home. [1]
+ok   How long is the trial period for new staff?
+       The probation period is 3 months. [1]
+ok   How fast must a SEV-1 incident be acknowledged?
+       A SEV-1 incident must be acknowledged within 5 minutes. [1]
+ok   Who writes the review after an outage?
+       The incident commander writes the review after an outage. [1]
+ok   What is the company's stock option vesting schedule?
+       I couldn't find a supported answer to that in the company documents.
+ok   Which dental insurance provider do we use?
+       I couldn't find a supported answer to that in the company documents.
+ok   How do I fix ERR-5555?
+       I couldn't find a supported answer to that in the company documents.
+ok   What is the hotel limit in Tokyo for contractors?
+       I couldn't find a supported answer to that in the company documents.
+
+Answered from the right document: 15/20
+Correctly declined to answer:     4/4
+Claims rejected by verification:  1

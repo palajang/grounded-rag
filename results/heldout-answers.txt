@@ -1,0 +1,40 @@
+mode              hit@1   hit@3   hit@5     MRR
+dense              0.90    1.00    1.00    0.93
+bm25               0.70    0.70    0.70    0.70
+hybrid             0.70    1.00    1.00    0.85
+hybrid+rerank      1.00    1.00    1.00    1.00
+
+ok   Can I upgrade to premium economy on an eight hour flight?
+       Premium economy is allowed on flights of six hours or longer. [1]
+ok   What happens if I hand in my expenses three months late?
+       If I hand in my expenses three months late, the claim is rejected unless the finance team grants an exception. [1]
+ok   I woke up with the flu. What should I do?
+       You should tell your manager before 10:00 on the first day of absence. [1] A doctor's note is required for absences over 5 working days. [1] Sick pay covers 100% of salary for the first 20 working days in a year. [1]
+ok   Can I get time off to help at a local animal shelter?
+       Yes, you can get 2 paid days per year to volunteer at a registered charity like an animal shelter. [1]
+ok   I typed my password wrong too many times and now I can't get in to the VPN.
+       ERR-4021 means the account is locked after 5 failed sign-in attempts. [1]
+MISS Can I lend my VPN profile to a colleague?
+       I couldn't find a supported answer to that in the company documents.
+ok   Am I allowed to turn off disk encryption?
+       Disk encryption must stay switched on. [1]
+ok   Where should I save my meeting notes?
+       Meeting notes should be saved on the Company drive. [1]
+ok   What if I skip the security training?
+       If you skip the security training, your account will be suspended after 14 days. [1]
+ok   When do on-call engineers change over?
+       On-call engineers change over every Monday at 11:00. [1]
+ok   Can I bring my dog to the office?
+       I couldn't find a supported answer to that in the company documents.
+ok   How much does the company pay per mile if I drive my own car?
+       I couldn't find a supported answer to that in the company documents.
+ok   How quickly must a SEV-3 incident be acknowledged?
+       I couldn't find a supported answer to that in the company documents.
+ok   How many days off do I get when I get married?
+       I couldn't find a supported answer to that in the company documents.
+ok   What is the Wi-Fi password in the office?
+       I couldn't find a supported answer to that in the company documents.
+
+Answered from the right document: 9/10
+Correctly declined to answer:     5/5
+Claims rejected by verification:  0

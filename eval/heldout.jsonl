@@ -1,0 +1,15 @@
+{"question": "Can I upgrade to premium economy on an eight hour flight?", "doc": "travel-and-expenses.md", "contains": "Premium economy is allowed"}
+{"question": "What happens if I hand in my expenses three months late?", "doc": "travel-and-expenses.md", "contains": "after 60 days are rejected"}
+{"question": "I woke up with the flu. What should I do?", "doc": "leave-policy.md", "contains": "before 10:00 on the first day"}
+{"question": "Can I get time off to help at a local animal shelter?", "doc": "leave-policy.md", "contains": "2 paid days per year"}
+{"question": "I typed my password wrong too many times and now I can't get in to the VPN.", "doc": "vpn-runbook.md", "contains": "account is locked"}
+{"question": "Can I lend my VPN profile to a colleague?", "doc": "vpn-runbook.md", "contains": "must never be shared"}
+{"question": "Am I allowed to turn off disk encryption?", "doc": "security-policy.md", "contains": "must stay switched on"}
+{"question": "Where should I save my meeting notes?", "doc": "security-policy.md", "contains": "Company drive"}
+{"question": "What if I skip the security training?", "doc": "onboarding.md", "contains": "Accounts are suspended"}
+{"question": "When do on-call engineers change over?", "doc": "incident-response.pdf", "contains": "every Monday at 11:00"}
+{"question": "Can I bring my dog to the office?", "doc": null}
+{"question": "How much does the company pay per mile if I drive my own car?", "doc": null}
+{"question": "How quickly must a SEV-3 incident be acknowledged?", "doc": null}
+{"question": "How many days off do I get when I get married?", "doc": null}
+{"question": "What is the Wi-Fi password in the office?", "doc": null}

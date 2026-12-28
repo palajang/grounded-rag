@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Company docs assistant</title>
+<style>
+  :root { --ink:#1d2a26; --soft:#5c6b65; --line:#d5ddd8; --paper:#f6f8f6; --card:#fff; --accent:#0b6b4f; --mark:#ffe9a8; --bad:#9b2c1f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8efeb; --soft:#9dada6; --line:#33413b; --paper:#141b18; --card:#1c2521; --accent:#5fcfa8; --mark:#5b4a12; --bad:#f0998c; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:16px; margin:32px 0 8px; }
+  p { margin:0 0 12px; }
+  .soft { color:var(--soft); font-size:14px; }
+  form { display:flex; gap:8px; margin:24px 0; }
+  input[type=text] { flex:1; min-width:0; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; }
+  button { padding:12px 18px; font:inherit; font-weight:600; color:var(--paper); background:var(--accent); border:0; border-radius:6px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #answer { font-size:18px; }
+  #answer a { color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:6px; margin:8px 0; padding:10px 14px; }
+  summary { cursor:pointer; overflow-wrap:anywhere; }
+  .text { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; font-size:15px; }
+  mark { background:var(--mark); color:inherit; }
+  .bad { color:var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Company docs assistant</h1>
+  <p class="soft">Every statement is checked against a quote from your documents.</p>
+  <form id="ask">
+    <input type="text" id="question" aria-label="Question" placeholder="How much can I spend on a hotel?" required minlength="3" maxlength="1000">
+    <button>Ask</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <h2>Documents</h2>
+  <ul id="docs" class="soft"></ul>
+  <label class="soft">Add a document (.md, .txt, .pdf, .docx)<br><input type="file" id="file" accept=".md,.txt,.pdf,.docx"></label>
+  <p id="upload" class="soft" aria-live="polite"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Text always goes in through textContent, so a document cannot inject HTML.
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+async function call(url, options) {
+  const reply = await fetch(url, options);
+  const body = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Request failed (" + reply.status + ")");
+  return body;
+}
+function highlighted(text, quotes) {
+  const box = el("div", null, "text");
+  const patterns = quotes.map(q => (q.match(/[\p{L}\p{N}]+/gu) || []).join("[^\\p{L}\\p{N}]+")).filter(Boolean);
+  if (!patterns.length) { box.textContent = text; return box; }
+  let last = 0;
+  for (const m of text.matchAll(new RegExp(patterns.join("|"), "giu"))) {
+    box.append(text.slice(last, m.index), el("mark", m[0]));
+    last = m.index + m[0].length;
+  }
+  box.append(text.slice(last));
+  return box;
+}
+function show(data) {
+  const out = $("result");
+  out.replaceChildren();
+  const answer = el("p");
+  answer.id = "answer";
+  if (!data.answered) answer.textContent = data.answer;
+  data.claims.forEach(c => {
+    const link = el("a", "[" + c.source + "]");
+    link.href = "#source-" + c.source;
+    link.onclick = () => { $("source-" + c.source).open = true; };
+    answer.append(c.text.replace(/\s*\[\d+\]/g, "") + " ", link, " ");
+  });
+  out.append(answer);
+  const used = new Set(data.claims.map(c => c.source));
+  if (used.size) out.append(el("h2", "Sources"));
+  data.sources.filter(s => used.has(s.number)).forEach(s => {
+    const box = el("details");
+    box.id = "source-" + s.number;
+    box.append(el("summary", "[" + s.number + "] " + s.location));
+    box.append(highlighted(s.text, data.claims.filter(c => c.source === s.number).map(c => c.quote)));
+    out.append(box);
+  });
+  if (data.rejected.length) {
+    const box = el("details");
+    box.append(el("summary", "Claims that failed verification on the first try: " + data.rejected.length));
+    data.rejected.forEach(c => box.append(el("p", c.text + " (" + c.problem + ")", "soft")));
+    out.append(box);
+  }
+}
+$("ask").onsubmit = async event => {
+  event.preventDefault();
+  const button = $("ask").querySelector("button");
+  button.disabled = true;
+  $("result").replaceChildren(el("p", "Searching and checking sources…", "soft"));
+  try {
+    show(await call("/ask", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ question:$("question").value }) }));
+  } catch (error) {
+    $("result").replaceChildren(el("p", error.message, "bad"));
+  }
+  button.disabled = false;
+};
+async function loadDocs() {
+  try {
+    const docs = await call("/documents");
+    $("docs").replaceChildren(...docs.map(d => el("li", d.doc + " (" + d.chunks + (d.chunks === 1 ? " chunk)" : " chunks)"))));
+  } catch (error) { $("docs").replaceChildren(el("li", error.message)); }
+}
+$("file").onchange = async () => {
+  const form = new FormData();
+  form.append("file", $("file").files[0]);
+  $("upload").textContent = "Indexing…";
+  try {
+    const done = await call("/documents", { method:"POST", body:form });
+    $("upload").textContent = "Added " + done.doc;
+    loadDocs();
+  } catch (error) { $("upload").textContent = error.message; }
+  $("file").value = "";
+};
+loadDocs();
+</script>
+</body>
+</html>

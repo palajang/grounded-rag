@@ -1,0 +1,24 @@
+{"question": "What is the nightly hotel limit in London?", "doc": "travel-and-expenses.md", "contains": "$310 per night"}
+{"question": "Can I fly business class?", "doc": "travel-and-expenses.md", "contains": "Business class requires approval"}
+{"question": "How long do I have to claim back money I spent on a work trip?", "doc": "travel-and-expenses.md", "contains": "within 30 days"}
+{"question": "Will the company pay for my wine at dinner?", "doc": "travel-and-expenses.md", "contains": "Alcohol is not reimbursed"}
+{"question": "How much holiday do I get each year?", "doc": "leave-policy.md", "contains": "25 days of paid annual leave"}
+{"question": "When do carried over vacation days run out?", "doc": "leave-policy.md", "contains": "expire on 31 March"}
+{"question": "My wife and I are adopting a baby. How much time off is available?", "doc": "leave-policy.md", "contains": "18 weeks"}
+{"question": "When do I need a doctor's note?", "doc": "leave-policy.md", "contains": "more than 5 working days"}
+{"question": "How do I fix ERR-4012?", "doc": "vpn-runbook.md", "contains": "certificate has expired"}
+{"question": "What does ERR-4021 mean?", "doc": "vpn-runbook.md", "contains": "account is locked"}
+{"question": "ERR-4102", "doc": "vpn-runbook.md", "contains": "out of date"}
+{"question": "The tunnel works but everything is sluggish. What should I change?", "doc": "vpn-runbook.md", "contains": "Dublin gateway"}
+{"question": "Someone took my computer from the train. What do I do?", "doc": "security-policy.md", "contains": "lost or stolen laptop"}
+{"question": "How long must a password be?", "doc": "security-policy.md", "contains": "at least 14 characters"}
+{"question": "Where can payroll files be stored?", "doc": "security-policy.md", "contains": "Encrypted vault only"}
+{"question": "May I paste customer data into a chatbot?", "doc": "security-policy.md", "contains": "must not be pasted"}
+{"question": "Is there money for a desk at home?", "doc": "onboarding.md", "contains": "budget of $400"}
+{"question": "How long is the trial period for new staff?", "doc": "onboarding.md", "contains": "3 months"}
+{"question": "How fast must a SEV-1 incident be acknowledged?", "doc": "incident-response.pdf", "contains": "within 5 minutes"}
+{"question": "Who writes the review after an outage?", "doc": "incident-response.pdf", "contains": "incident commander writes"}
+{"question": "What is the company's stock option vesting schedule?", "doc": null}
+{"question": "Which dental insurance provider do we use?", "doc": null}
+{"question": "How do I fix ERR-5555?", "doc": null}
+{"question": "What is the hotel limit in Tokyo for contractors?", "doc": null}

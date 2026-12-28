@@ -1,0 +1,54 @@
+# Default: uses the Ollama already running on your computer (best on a Mac, where
+# containers cannot use the GPU).
+#   docker compose up --build
+#
+# Everything in containers, including Ollama:
+#   OLLAMA_URL=http://ollama:11434 docker compose --profile ollama up --build
+
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"] # this computer only: there is no login yet
+    env_file: [{ path: .env, required: false }]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
+    volumes:
+      - ./docs:/srv/docs
+      - models:/models
+    depends_on: [qdrant]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      start_period: 180s # the first start downloads the retrieval models
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    environment: { QDRANT__TELEMETRY_DISABLED: "true" }
+    volumes: [qdrant:/qdrant/storage]
+    restart: unless-stopped
+
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama
+    volumes: [ollama:/root/.ollama]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  ollama-pull: # downloads the LLM once, then exits
+    profiles: [ollama]
+    image: ollama/ollama
+    environment: { OLLAMA_HOST: "http://ollama:11434" }
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen3:4b-instruct}"]
+    depends_on:
+      ollama: { condition: service_healthy }
+
+volumes:
+  models:
+  qdrant:
+  ollama:
